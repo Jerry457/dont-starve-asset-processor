@@ -251,7 +251,18 @@ impl Mipmap {
                     false => flip_vertical(&output, width as usize, height as usize),
                 }
             }
-            PixelFormat::Rgba => data.clone(),
+            PixelFormat::Rgba => {
+                let (width, height) = (width as usize, height as usize);
+                anyhow::ensure!(
+                    width > 0 && height > 0 && data.len() == width * height * 4,
+                    "Invalid RGBA mipmap dimensions or data size"
+                );
+                if premultiply_alpha {
+                    flip_vertical_and_unprepremultiply_alpha(data, width, height)
+                } else {
+                    flip_vertical(data, width, height)
+                }
+            }
             PixelFormat::Rgb => {
                 assert!(data.len() % 3 == 0, "RGB data must be divisible by 3");
                 let mut rgba_data = Vec::with_capacity(data.len() * 4 / 3);
@@ -300,7 +311,15 @@ impl Mipmap {
                 );
                 (pitch, data)
             }
-            PixelFormat::Rgba => (width * 4, rgba_data.to_vec()),
+            PixelFormat::Rgba => {
+                let pitch = u16::try_from(u32::from(width) * 4)?;
+                let data = if premultiply_alpha {
+                    prepremultiply_alpha(rgba_data)
+                } else {
+                    rgba_data.to_vec()
+                };
+                (pitch, data)
+            }
             PixelFormat::Rgb => (width * 3, rgba_data.to_vec()),
             _ => {
                 return Err(
