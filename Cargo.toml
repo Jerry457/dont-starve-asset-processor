@@ -1,5 +1,5 @@
 [package]
-edition = "2021"
+edition = "2024"
 name = "dont-starve-asset-processor"
 version = "0.0.0"
 
@@ -8,11 +8,11 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Default enable napi4 feature, see https://nodejs.org/api/n-api.html#node-api-version-matrix
-napi = { version = "2.12.2", default-features = false, features = ["napi4"] }
-napi-derive = "2.12.2"
+napi = { version = "3.18.0", default-features = false, features = ["napi4"] }
+napi-derive = "3.9.0"
 rayon = "1.10.0"
 anyhow = "1.0.98"
-fast_image_resize = { version = "5.1.4", features = ["rayon", "image"] }
+fast_image_resize = { version = "6.2.0", features = ["rayon", "image"] }
 image = { version = "0.25.6" }
 byteorder = "1.5.0"
 num_enum = "0.7.3"

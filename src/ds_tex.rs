@@ -16,7 +16,7 @@ use std::{
     io::{Cursor, Error, ErrorKind, Read, Write},
 };
 
-#[derive(TryFromPrimitive, Serialize, Deserialize, Debug)]
+#[derive(TryFromPrimitive, Serialize, Deserialize, Debug, Clone, Copy)]
 #[repr(u32)]
 #[napi]
 pub enum Platform {
@@ -26,7 +26,7 @@ pub enum Platform {
     Xbox360 = 11,
 }
 
-#[derive(TryFromPrimitive, Serialize, Deserialize, Debug)]
+#[derive(TryFromPrimitive, Serialize, Deserialize, Debug, Clone, Copy)]
 #[repr(u32)]
 #[napi]
 pub enum PixelFormat {
@@ -38,7 +38,7 @@ pub enum PixelFormat {
     Unknown = 7,
 }
 
-#[derive(TryFromPrimitive, Serialize, Deserialize, Debug)]
+#[derive(TryFromPrimitive, Serialize, Deserialize, Debug, Clone, Copy)]
 #[repr(u32)]
 #[napi]
 pub enum TextureType {
