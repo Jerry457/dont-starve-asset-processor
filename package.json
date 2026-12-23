@@ -4,18 +4,19 @@
     "main": "index.js",
     "types": "index.d.ts",
     "napi": {
-        "name": "dont-starve-asset-processor",
-        "triples": {
-            "additional": [
-                "aarch64-apple-darwin",
-                "aarch64-linux-android",
-                "aarch64-unknown-linux-gnu"
-            ]
-        }
+        "binaryName": "dont-starve-asset-processor",
+        "targets": [
+            "x86_64-apple-darwin",
+            "x86_64-pc-windows-msvc",
+            "x86_64-unknown-linux-gnu",
+            "aarch64-apple-darwin",
+            "aarch64-linux-android",
+            "aarch64-unknown-linux-gnu"
+        ]
     },
     "license": "MIT",
     "devDependencies": {
-        "@napi-rs/cli": "^2.18.4"
+        "@napi-rs/cli": "3.12.0"
     },
     "engines": {
         "node": ">= 10"
@@ -24,9 +25,9 @@
         "artifacts": "napi artifacts",
         "build": "napi build --platform --release",
         "build:debug": "napi build --platform",
-        "build:dist": "napi build --platform --strip --release ../dist/dont-starve-asset-processor",
+        "build:dist": "napi build --platform --strip --release --output-dir ../dist/dont-starve-asset-processor",
         "prepublishOnly": "napi prepublish -t npm",
-        "universal": "napi universal",
+        "universal": "napi universalize",
         "version": "napi version"
     },
     "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
